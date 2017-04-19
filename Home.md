@@ -92,3 +92,37 @@ groups: [
 
 A parameter is a UI representation of a SynthDef argument.
 
+A parameter object can be a simple parameter or a row of parameters.
+
+#### A simple parameter is a Dictionary with keys:
+
+`key:` `Symbol` **(required)**
+
+A SynthDef argument, which represented by the parameter.
+
+`spec:` `ControlSpec or Symbol` **(required or optional with different UI elements)**
+
+A ControlSpec for the parameter.
+
+`name:` `String` **(optional)**
+
+The parameter name. Can be different from the key.
+
+`ui`: `Dictionary` **(required)**
+
+UI element that will control the parameter (see the list of available controllers and their parameters bellow).
+
+```supercollider
+(
+  key: \amp,
+  name: "Amplitude",
+  spec: \unipolar,
+  ui: (
+    type: \knob  
+  )
+)
+```
+
+#### A parameter row is a Dictionary with keys:
+
+
