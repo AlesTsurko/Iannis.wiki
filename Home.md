@@ -1,3 +1,5 @@
+#### The documentation is not finished.
+
 To construct SynthDefs UI Iannis uses its metadata. Here are the possible fields.
 
 ### `type:` `Symbol` (required)
@@ -88,4 +90,5 @@ groups: [
 
 ### `parameters:` `Array`
 
-A parameter is an UI representation of a SynthDef argument.
+A parameter is a UI representation of a SynthDef argument.
+
