@@ -1,4 +1,4 @@
-#### The documentation is not finished.
+## The documentation is not finished.
 
 To construct SynthDefs UI Iannis uses its metadata. Here are the possible fields.
 
