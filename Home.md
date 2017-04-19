@@ -4,25 +4,61 @@ To construct SynthDefs UI Iannis uses its metadata. Here are the possible fields
 
 ### `type:` `Symbol` (required)
 
+```supercollider
+(
+  type: \synth
+)
+```
+
 The SynthDef type. Can be `\synth` or `\effect`
 
 ### `name:` `String` (required)
 
+```supercollider
+(
+  name: "Your Synth Name"
+)
+```
+
 The showing name of the SynthDef. Can be different from the name of the SynthDef itself.
 
-### `name:` `String` (required)
+### `id:` `String` (required)
 
-Reversed domain plus the name of the synth. For example: `"by.alestsurko.synth"`
+```supercollider
+(
+  id: "by.alestsurko.synthdefname"
+)
+```
+
+Reversed domain plus the name of the SynthDef.
 
 ### `author:` `String` (required)
+
+```supercollider
+(
+  author: "Ales Tsurko"
+)
+```
 
 Your name.
 
 ### `site:` `String` (optional)
 
+```supercollider
+(
+  site: "http://alestsurko.by"
+)
+```
+
 Your website address.
 
 ### `description:` `String` (optional)
+
+```supercollider
+(
+  description: "Description of your awesome synth."
+)
+```
 
 Description of the SynthDef.
 
@@ -96,6 +132,17 @@ A parameter object can be a simple parameter or a row of parameters.
 
 #### A simple parameter is a Dictionary with keys:
 
+```supercollider
+(
+  key: \amp,
+  name: "Amplitude",
+  spec: \unipolar,
+  ui: (
+    type: \knob  
+  )
+)
+```
+
 `key:` `Symbol` **(required)**
 
 A SynthDef argument, which represented by the parameter.
@@ -112,17 +159,34 @@ The parameter name. Can be different from the key.
 
 UI element that will control the parameter (see the list of available controllers and their parameters bellow).
 
+#### A parameter row is a Dictionary with keys
+
 ```supercollider
 (
-  key: \amp,
-  name: "Amplitude",
-  spec: \unipolar,
-  ui: (
-    type: \knob  
-  )
+  isRow: 0,
+  align: \right,
+  parameters: []
 )
 ```
 
-#### A parameter row is a Dictionary with keys:
+`isRow:` `Any not nil value` **(required)**
 
+The required key to define a row.
 
+`align:` `Symbol` **(optional)**
+
+The alignment of elements in the row. Possible values are:
+
+`\left`
+
+`\center`
+
+`\right`
+
+If this field is not specified `\center` will be used.
+
+`parameters:` `Array` **(required)**
+
+Array of parameters (the same as in the group).
+
+## UI elements
