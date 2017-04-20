@@ -190,3 +190,52 @@ Array of parameters (the same as in the group).
 ```
 
 ## UI elements
+
+The UI element is the element, which specified in the field `ui` of a parameter Dictionary.
+
+Each element has fields:
+
+`align:` `Symbol` **(optional)**
+
+`\left`, `\center`, `\right`. If not specified `\center` will be used.
+
+`type:` `Symbol` **(required)**
+
+Defines what kind of UI will be used. There are extra-options for some of the types of UI.
+
+Bellow is a list of all the available UI elements with their options.
+
+`\knob`
+
+A knob or a "rotary slider". The `spec` in the parent parameter object is required for this element.
+
+```supercollider
+spec: \unipolar,
+ui: (
+  align: \left,
+  type: \knob
+)
+```
+
+`\hslider`
+
+A horizontal slider. The `spec` in the parent parameter object is required for this element.
+
+```supercollider
+spec: \bipolar,
+ui: (
+  align: \right,
+  type: \hslider
+)
+```
+
+`\vslider`
+
+A vertical slider. The `spec` in the parent parameter object is required for this element.
+
+```supercollider
+spec: \freq,
+ui: (
+  type: \vslider
+)
+```
