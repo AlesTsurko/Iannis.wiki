@@ -1,5 +1,3 @@
-## The documentation is not finished.
-
 To construct SynthDefs UI Iannis uses its metadata. Here are the possible fields.
 
 ### `type:` `Symbol` (required)
@@ -205,7 +203,7 @@ Defines what kind of UI will be used. There are extra-options for some of the ty
 
 Bellow is a list of all the available UI elements with their options.
 
-`\knob`
+#### `\knob`
 
 A knob or a "rotary slider". The `spec` in the parent parameter object is required for this element.
 
@@ -217,7 +215,7 @@ ui: (
 )
 ```
 
-`\hslider`
+#### `\hslider`
 
 A horizontal slider. The `spec` in the parent parameter object is required for this element.
 
@@ -229,7 +227,7 @@ ui: (
 )
 ```
 
-`\vslider`
+#### `\vslider`
 
 A vertical slider. The `spec` in the parent parameter object is required for this element.
 
@@ -240,7 +238,7 @@ ui: (
 )
 ```
 
-`\popup`
+#### `\popup`
 
 A pop up menu. The `spec` is not required.
 
@@ -277,3 +275,7 @@ items: [
   )
 ]
 ```
+
+#### \recorder
+
+A sample recorder and browser. The 'spec' is not required.
