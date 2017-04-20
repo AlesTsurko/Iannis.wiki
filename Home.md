@@ -4,15 +4,17 @@ To construct SynthDefs UI Iannis uses its metadata. Here are the possible fields
 
 ### `type:` `Symbol` (required)
 
+The SynthDef type. Can be `\synth` or `\effect`
+
 ```supercollider
 (
   type: \synth
 )
 ```
 
-The SynthDef type. Can be `\synth` or `\effect`
-
 ### `name:` `String` (required)
+
+The showing name of the SynthDef. Can be different from the name of the SynthDef itself.
 
 ```supercollider
 (
@@ -20,9 +22,9 @@ The SynthDef type. Can be `\synth` or `\effect`
 )
 ```
 
-The showing name of the SynthDef. Can be different from the name of the SynthDef itself.
-
 ### `id:` `String` (required)
+
+Reversed domain plus the name of the SynthDef.
 
 ```supercollider
 (
@@ -30,9 +32,9 @@ The showing name of the SynthDef. Can be different from the name of the SynthDef
 )
 ```
 
-Reversed domain plus the name of the SynthDef.
-
 ### `author:` `String` (required)
+
+Your name.
 
 ```supercollider
 (
@@ -40,9 +42,9 @@ Reversed domain plus the name of the SynthDef.
 )
 ```
 
-Your name.
-
 ### `site:` `String` (optional)
+
+Your website address.
 
 ```supercollider
 (
@@ -50,17 +52,15 @@ Your name.
 )
 ```
 
-Your website address.
-
 ### `description:` `String` (optional)
+
+Description of the SynthDef.
 
 ```supercollider
 (
   description: "Description of your awesome synth."
 )
 ```
-
-Description of the SynthDef.
 
 ### `ui:` `Dictionary` **(required)**
 
@@ -78,6 +78,14 @@ ui: (
 
 Tabbed view, where each page is a tab. At least one page is required.
 
+The page Dictionary has fields:
+
+`name:` `String` **(optional)**
+
+The page name.
+
+`groups:` `Array` **(required)**
+
 ```supercollider
 pages: [
   (
@@ -90,14 +98,6 @@ pages: [
   )
 ]
 ```
-
-The page Dictionary has fields:
-
-`name:` `String` **(optional)**
-
-The page name.
-
-`groups:` `Array` **(required)**
 
 ### `groups:` `Array`
 
@@ -132,17 +132,6 @@ A parameter object can be a simple parameter or a row of parameters.
 
 #### A simple parameter is a Dictionary with keys:
 
-```supercollider
-(
-  key: \amp,
-  name: "Amplitude",
-  spec: \unipolar,
-  ui: (
-    type: \knob  
-  )
-)
-```
-
 `key:` `Symbol` **(required)**
 
 A SynthDef argument, which represented by the parameter.
@@ -159,15 +148,18 @@ The parameter name. Can be different from the key.
 
 UI element that will control the parameter (see the list of available controllers and their parameters bellow).
 
-#### A parameter row is a Dictionary with keys
-
 ```supercollider
 (
-  isRow: 0,
-  align: \right,
-  parameters: []
+  key: \amp,
+  name: "Amplitude",
+  spec: \unipolar,
+  ui: (
+    type: \knob  
+  )
 )
 ```
+
+#### A parameter row is a Dictionary with keys
 
 `isRow:` `Any not nil value` **(required)**
 
@@ -188,5 +180,13 @@ If this field is not specified `\center` will be used.
 `parameters:` `Array` **(required)**
 
 Array of parameters (the same as in the group).
+
+```supercollider
+(
+  isRow: 0,
+  align: \right,
+  parameters: []
+)
+```
 
 ## UI elements
