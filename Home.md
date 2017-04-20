@@ -60,6 +60,56 @@ Description of the SynthDef.
 )
 ```
 
+### `presets:` `Array` **(required)**
+
+An array of predefined settings. The first preset in the list should have a name of "Default" and at least the default preset is required.
+
+A preset is a Dictionary with fields:
+
+`name:` `String` **(optional)**
+
+The name of the preset.
+
+`isFactory:` `Boolean` **(required)**
+
+Setting `false` for this parameter allows user to delete the preset from the list in runtime.
+
+It's recommended to always define it to `true`.
+
+`values:` `Dictionary` **(required)**
+
+The arguments of the SynthDef and their values for the preset.
+
+For the `\env_adsr` UI element the value is a Dictionary:
+
+```supercollider
+(
+  env: (
+    attack: /*the attack value*/,
+    decay: /*the decay value*/,
+    sustain: /*the sustain value*/,
+    release: /*the release value*/
+  ),
+  curves: [-1, 0, -2] // array of curves
+)
+```
+
+```supercollider
+(
+  presets: [
+    (
+      name: "Default",
+      isFactory: true,
+      values: (
+        amp: 0.5,
+        pan: 0,
+        cutoff: 350
+      )
+    )
+  ]
+)
+```
+
 ### `ui:` `Dictionary` **(required)**
 
 The SynthDef's UI.
