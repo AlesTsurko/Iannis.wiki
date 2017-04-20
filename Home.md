@@ -239,3 +239,41 @@ ui: (
   type: \vslider
 )
 ```
+
+`\popup`
+
+A pop up menu. The `spec` is not required.
+
+This element require additional field `items:` `Array`. Where each item is an object with a `name:` `String` and `value:` `Function`, which will be evaluated and assigned on initialization.
+
+```supercollider
+type: \popup,
+items: [
+  (
+    name: "Rectangle",
+    value: {
+      var buffer, signal;
+      var bufSize = 8192;
+      buffer = Buffer.alloc(Server.default, bufSize, 1);
+      signal = Signal.rectWindow(bufSize);
+      buffer.loadCollection(signal);
+
+      // return
+      buffer.bufnum;
+    }
+  ),
+  (
+    name: "Hanning",
+    value: {
+      var buffer, signal;
+      var bufSize = 8192;
+      buffer = Buffer.alloc(Server.default, bufSize, 1);
+      signal = Signal.hanningWindow(bufSize);
+      buffer.loadCollection(signal);
+
+      // return
+      buffer.bufnum;
+    }
+  )
+]
+```
