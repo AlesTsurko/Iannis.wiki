@@ -5,9 +5,7 @@ To construct SynthDefs UI Iannis uses its metadata. Here are the possible fields
 The SynthDef type. Can be `\synth` or `\effect`
 
 ```supercollider
-(
-  type: \synth
-)
+type: \synth
 ```
 
 ### `name:` `String` (required)
@@ -15,9 +13,7 @@ The SynthDef type. Can be `\synth` or `\effect`
 The showing name of the SynthDef. Can be different from the name of the SynthDef itself.
 
 ```supercollider
-(
-  name: "Your Synth Name"
-)
+name: "Your Synth Name"
 ```
 
 ### `id:` `String` (required)
@@ -25,9 +21,7 @@ The showing name of the SynthDef. Can be different from the name of the SynthDef
 Reversed domain plus the name of the SynthDef.
 
 ```supercollider
-(
-  id: "by.alestsurko.synthdefname"
-)
+id: "by.alestsurko.synthdefname"
 ```
 
 ### `author:` `String` (required)
@@ -35,9 +29,7 @@ Reversed domain plus the name of the SynthDef.
 Your name.
 
 ```supercollider
-(
-  author: "Ales Tsurko"
-)
+author: "Ales Tsurko"
 ```
 
 ### `site:` `String` (optional)
@@ -45,9 +37,7 @@ Your name.
 Your website address.
 
 ```supercollider
-(
-  site: "http://alestsurko.by"
-)
+site: "http://alestsurko.by"
 ```
 
 ### `description:` `String` (optional)
@@ -55,9 +45,7 @@ Your website address.
 Description of the SynthDef.
 
 ```supercollider
-(
-  description: "Description of your awesome synth."
-)
+description: "Description of your awesome synth."
 ```
 
 ### `presets:` `Array` **(required)**
@@ -83,31 +71,27 @@ The arguments of the SynthDef and their values for the preset.
 For the `\env_adsr` UI element the value is a Dictionary:
 
 ```supercollider
-(
-  env: (
-    attack: /*the attack value*/,
-    decay: /*the decay value*/,
-    sustain: /*the sustain value*/,
-    release: /*the release value*/
-  ),
-  curves: [-1, 0, -2] // array of curves
-)
+env: (
+  attack: /*the attack value*/,
+  decay: /*the decay value*/,
+  sustain: /*the sustain value*/,
+  release: /*the release value*/
+),
+curves: [-1, 0, -2] // array of curves
 ```
 
 ```supercollider
-(
-  presets: [
-    (
-      name: "Default",
-      isFactory: true,
-      values: (
-        amp: 0.5,
-        pan: 0,
-        cutoff: 350
-      )
+presets: [
+  (
+    name: "Default",
+    isFactory: true,
+    values: (
+      amp: 0.5,
+      pan: 0,
+      cutoff: 350
     )
-  ]
-)
+  )
+]
 ```
 
 ### `ui:` `Dictionary` **(required)**
@@ -197,13 +181,11 @@ The parameter name. Can be different from the key.
 UI element that will control the parameter (see the list of available controllers and their parameters bellow).
 
 ```supercollider
-(
-  key: \amp,
-  name: "Amplitude",
-  spec: \unipolar,
-  ui: (
-    type: \knob  
-  )
+key: \amp,
+name: "Amplitude",
+spec: \unipolar,
+ui: (
+  type: \knob  
 )
 ```
 
@@ -230,9 +212,7 @@ If this field is not specified `\center` will be used.
 Array of parameters (the same as in the group).
 
 ```supercollider
-(
-  isRow: 0,
-  align: \right,
-  parameters: []
-)
+isRow: 0,
+align: \right,
+parameters: []
 ```
