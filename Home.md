@@ -278,4 +278,4 @@ items: [
 
 #### \recorder
 
-A sample recorder and browser. The 'spec' is not required.
+A sample recorder and browser. The `spec` is not required.
