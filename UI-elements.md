@@ -90,3 +90,7 @@ items: [
 #### \recorder
 
 A sample recorder and browser. The `spec` is not required.
+
+#### \env_adsr 
+
+An ADSR envelope editor. The `spec` is not required.
