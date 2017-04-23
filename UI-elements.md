@@ -110,3 +110,9 @@ The element returns array, where:
   /*release curve*/
 ]
 ```
+
+Note that you also have to define the argument as an array. For example:
+
+```supercollider
+SynthDef("env_example", {arg env = #[0.1, 0.1, 1, 0.5, 0, 0, 0];});
+```
