@@ -117,7 +117,7 @@ SynthDef("recorder_example", {arg bufnum = #[0, 0];
 });
 ```
 
-To define a value for preset with this element, use a path to audio file:
+To define a value for a preset with this element, use a path to an audio file:
 
 ```supercollider
 presets: [
