@@ -105,10 +105,10 @@ SynthDef("recorder_example", {arg bufnum = #[0, 0], gate = 1;
   var output = PlayBuf(
                         1, 
                         // index 0 is important here, because the recorder
-                        // returns value as array, where:
+                        // returns value as an array, where:
                         // [
-                        //  /* number of the buffer */,
-                        //  /* path to the audio file */
+                        //  /* the number of the buffer */,
+                        //  /* the path to the audio file */
                         // ]
                         bufnum[0],
                         doneAction: 2
