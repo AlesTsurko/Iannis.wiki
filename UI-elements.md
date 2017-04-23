@@ -91,6 +91,8 @@ items: [
 
 A sample recorder and browser. The `spec` is not required.
 
+To use this element with a SynthDef, you have to call appropriate argument `bufnum`.
+
 #### \env_adsr 
 
 An ADSR envelope editor. The `spec` is not required.
