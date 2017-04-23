@@ -98,7 +98,24 @@ items: [
 
 A sample recorder and browser. The `spec` is not required.
 
-To use this element with a SynthDef, you have to call appropriate argument `bufnum`.
+To use this element with a SynthDef, you have to define the argument as an array with two elements:
+
+```supercollider
+SynthDef("recorder_example", {arg bufnum = #[0, 0], gate = 1;
+  var output = PlayBuf(
+                        1, 
+                        // index 0 is important here, because the recorder
+                        // returns value as array, where:
+                        // [
+                        //  /* number of the buffer */,
+                        //  /* path to the audio file */
+                        // ]
+                        bufnum[0],
+                        doneAction: 2
+                      );
+  Out.ar(0, output!2);
+});
+```
 
 #### \env_adsr 
 
