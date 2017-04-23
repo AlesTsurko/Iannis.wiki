@@ -96,3 +96,17 @@ To use this element with a SynthDef, you have to call appropriate argument `bufn
 #### \env_adsr 
 
 An ADSR envelope editor. The `spec` is not required.
+
+The element returns array, where:
+
+```supercollider
+[
+  /*attack time*/, 
+  /*decay time*/,
+  /*sustain amp*/, 
+  /*release time*/, 
+  /*attack curve*/,
+  /*decay curve*/,
+  /*release curve*/
+]
+```
