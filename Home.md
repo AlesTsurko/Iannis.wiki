@@ -66,7 +66,7 @@ It's recommended to always define it to `true`.
 
 `values:` `Dictionary` **(required)**
 
-The arguments of the SynthDef and their values for the preset.
+The arguments of the SynthDef and their values for the preset. Value can be a function returning the value.
 
 For the `\env_adsr` UI element the value is a Dictionary:
 
