@@ -101,7 +101,7 @@ A sample recorder and browser. The `spec` is not required.
 To use this element with a SynthDef, you have to define the argument as an array with two elements:
 
 ```supercollider
-SynthDef("recorder_example", {arg bufnum = #[0, 0], gate = 1;
+SynthDef("recorder_example", {arg bufnum = #[0, 0];
   var output = PlayBuf(
                         1, 
                         // index 0 is important here, because the recorder
@@ -115,6 +115,20 @@ SynthDef("recorder_example", {arg bufnum = #[0, 0], gate = 1;
                       );
   Out.ar(0, output!2);
 });
+```
+
+To define a value for preset with this element, use a path to audio file:
+
+```supercollider
+presets: [
+  (
+    name: "Default",
+    isFactory: true,
+    values: (
+      bufnum: "path/to/audio/file"
+    )
+  )
+]
 ```
 
 #### \env_adsr 
