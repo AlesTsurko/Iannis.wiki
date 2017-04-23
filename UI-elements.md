@@ -114,5 +114,10 @@ The element returns array, where:
 Note that you also have to define the argument as an array. For example:
 
 ```supercollider
-SynthDef("env_example", {arg env = #[0.1, 0.1, 1, 0.5, 0, 0, 0];});
+SynthDef("env_example", {arg env = #[0.1, 0.1, 1, 0.5, 0, 0, 0];
+  var envelope = EnvGen.kr(Env.adsr(env[0], env[1], env[2], env[3], 1, env[4..6]), gate, doneAction: 2);
+  var sin = SinOsc.ar(440, 0, envelope);
+
+  Out.ar(0, sin!2);
+});
 ```
