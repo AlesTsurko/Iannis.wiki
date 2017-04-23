@@ -68,18 +68,6 @@ It's recommended to always define it to `true`.
 
 The arguments of the SynthDef and their values for the preset. Value can be a function returning the value.
 
-For the `\env_adsr` UI element the value is a Dictionary:
-
-```supercollider
-env: (
-  attack: /*the attack value*/,
-  decay: /*the decay value*/,
-  sustain: /*the sustain value*/,
-  release: /*the release value*/
-),
-curves: [-1, 0, -2] // array of curves
-```
-
 ```supercollider
 presets: [
   (
@@ -87,7 +75,7 @@ presets: [
     isFactory: true,
     values: (
       amp: 0.5,
-      pan: 0,
+      pan: {rrand(-1.0, 1.0)},
       cutoff: 350
     )
   )
