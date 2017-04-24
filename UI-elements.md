@@ -98,26 +98,9 @@ items: [
 
 A sample recorder and browser. The `spec` is not required.
 
-To use this element with a SynthDef, you have to define the argument as an array with two elements:
+The element sets `bufnum` of selected audio file to the SynthDef argument. 
 
-```supercollider
-SynthDef("recorder_example", {arg bufnum = #[0, 0];
-  var output = PlayBuf(
-                        1, 
-                        // index 0 is important here, because the recorder
-                        // returns value as an array, where:
-                        // [
-                        //  /* the number of the buffer */,
-                        //  /* the path to the audio file */
-                        // ]
-                        bufnum[0],
-                        doneAction: 2
-                      );
-  Out.ar(0, output!2);
-});
-```
-
-To define a value for a preset with this element, use a path to an audio file:
+To define a value for a preset with this element, use a path to an audio file (or a function, which return the path):
 
 ```supercollider
 presets: [
