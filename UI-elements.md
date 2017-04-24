@@ -68,11 +68,9 @@ items: [
   (
     name: "Rectangle",
     value: {
-      var buffer, signal;
-      var bufSize = 8192;
-      buffer = Buffer.alloc(Server.default, bufSize, 1);
+      var signal, bufSize = 8192;
       signal = Signal.rectWindow(bufSize);
-      buffer.loadCollection(signal);
+      buffer = Buffer.loadCollection(Server.default, signal);
 
       // return
       buffer.bufnum;
@@ -81,11 +79,9 @@ items: [
   (
     name: "Hanning",
     value: {
-      var buffer, signal;
-      var bufSize = 8192;
-      buffer = Buffer.alloc(Server.default, bufSize, 1);
+      var signal, bufSize = 8192;
       signal = Signal.hanningWindow(bufSize);
-      buffer.loadCollection(signal);
+      buffer = Buffer.loadCollection(Server.default, signal);
 
       // return
       buffer.bufnum;
