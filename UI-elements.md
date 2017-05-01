@@ -1,6 +1,8 @@
 ## UI elements
 
 * [Button](#button)
+* [Check Box](#check)
+* [Number Box](#number)
 * [Knob](#knob)
 * [Horizontal Slider](#hslider)
 * [Vertical Slider](#vslider)
@@ -48,6 +50,32 @@ ui: (
       value: {"third value generator".postln;3}
     )
   ]
+)
+```
+
+#### `\check`
+
+A check box. The `spec` is not needed.
+
+Returns `0` or `1`, where `0` – `false`, `1` — `true`.
+
+```supercollider
+key: \parameter,
+name: "Is true?",
+ui: (
+  type: \check
+)
+```
+
+#### `\number`
+
+A number box. The `spec` in the parent parameter object is required for this element.
+
+```supercollider
+spec: \bipolar,
+name: "Pan",
+ui: (
+  type: \number
 )
 ```
 
