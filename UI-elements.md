@@ -57,7 +57,7 @@ ui: (
 
 A check box. The `spec` is not needed.
 
-Returns `0` or `1`, where `0` – `false`, `1` — `true`.
+Returns `0` or `1`, where `0` — `false`, `1` — `true`.
 
 ```supercollider
 key: \parameter,
