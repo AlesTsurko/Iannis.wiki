@@ -3,6 +3,8 @@
 * [Knob](#knob)
 * [Horizontal Slider](#hslider)
 * [Vertical Slider](#vslider)
+* [Horizontal Range Slider](#hrslider)
+* [Vertical Range Slider](#vrslider)
 * [Pop Up Menu](#popup)
 * [Recorder/Sample Browser](#recorder)
 * [ADSR Envelope](#env_adsr)
@@ -53,6 +55,46 @@ A vertical slider. The `spec` in the parent parameter object is required for thi
 spec: \freq,
 ui: (
   type: \vslider
+)
+```
+
+#### `\hrslider`
+
+A horizontal range slider. The `spec` in the parent parameter object is required for this element.
+
+Output is an array, where:
+
+```supercollider
+[
+  loValue,
+  hiValue
+]
+```
+
+```supercollider
+spec: \unipolar,
+ui: (
+  type: \hrslider
+)
+```
+
+#### `\vrslider`
+
+A vertical range slider. The `spec` in the parent parameter object is required for this element.
+
+Output is an array, where:
+
+```supercollider
+[
+  loValue,
+  hiValue
+]
+```
+
+```supercollider
+spec: \unipolar,
+ui: (
+  type: \vrslider
 )
 ```
 
