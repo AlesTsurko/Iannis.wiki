@@ -1,5 +1,6 @@
 ## UI elements
 
+* [Button] (#button)
 * [Knob](#knob)
 * [Horizontal Slider](#hslider)
 * [Vertical Slider](#vslider)
@@ -22,6 +23,32 @@ Each element has fields:
 Defines what kind of UI will be used. There are extra-options for some of the types of UI.
 
 Bellow is a list of all the available UI elements with their options.
+
+#### `\button`
+
+A button. The `spec` is not needed.
+
+This element requires additional field `states:` `Array`. Where each item of the array is an object with a `name:` `String` and `value:` `Function`, that will be evaluated and assigned on initialization.
+
+```supercollider
+ui: (
+  type: \button,
+  states: [
+    (
+      name: "First",
+      value: {"first value generator".postln;1}
+    ),
+    (
+      name: "Second",
+      value: {"second value generator".postln;2}
+    ),
+    (
+      name: "Third",
+      value: {"third value generator".postln;3}
+    )
+  ]
+)
+```
 
 #### `\knob`
 
