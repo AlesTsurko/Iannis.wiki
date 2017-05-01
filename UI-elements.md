@@ -1,6 +1,6 @@
 ## UI elements
 
-* [Button] (#button)
+* [Button](#button)
 * [Knob](#knob)
 * [Horizontal Slider](#hslider)
 * [Vertical Slider](#vslider)
@@ -9,6 +9,7 @@
 * [Pop Up Menu](#popup)
 * [Recorder/Sample Browser](#recorder)
 * [ADSR Envelope](#env_adsr)
+* [X/Y](#xy)
 
 The UI element is the element, which specified in the field `ui` of a parameter Dictionary.
 
@@ -206,4 +207,35 @@ SynthDef("env_example", {arg env = #[0.1, 0.1, 1, 0.5, 0, 0, 0], gate = 1, freq;
 
   Out.ar(0, sin!2);
 });
+```
+
+#### `\xy`
+
+An X/Y controller. The `spec` is required here as an array of two `specs`, where:
+
+```supercollider
+[
+  xAxisSpec,
+  yAxisSpec
+]
+```
+
+Returns array:
+
+```supercollider
+[
+  xValue,
+  yValue
+]
+```
+
+```supercollider
+key: \filter,
+spec: [  
+  ControlSpec(80, 16000, \exp, 0.1, 400, "Hz"),
+  ControlSpec(0.1, 3, \lin, 0, 1)
+],
+ui: (
+  type: \xy
+)
 ```
