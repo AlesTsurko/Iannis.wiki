@@ -1,6 +1,6 @@
 To construct SynthDefs UI Iannis uses its metadata. Here are the possible fields.
 
-* [Type](#type:Symbolrequired)
+* [Type](#typeSymbolrequired)
 * [Name](#name)
 * [ID](#id)
 * [Author](#author)
