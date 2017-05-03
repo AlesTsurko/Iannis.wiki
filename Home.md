@@ -1,5 +1,17 @@
 To construct SynthDefs UI Iannis uses its metadata. Here are the possible fields.
 
+* [Type](#type)
+* [Name](#name)
+* [ID](#id)
+* [Author](#author)
+* [Site](#site)
+* [Description](#description)
+* [Presets](#presets)
+* [UI](#ui)
+* [Pages](#pages)
+* [Groups](#groups)
+* [Parameters](#parameters)
+
 ### `type:` `Symbol` (required)
 
 The SynthDef type. Can be `\synth` or `\effect`
