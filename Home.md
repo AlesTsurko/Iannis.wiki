@@ -146,9 +146,9 @@ groups: [
 
 ### `parameters:` `Array`
 
-A parameter is a UI representation of a SynthDef argument.
+A parameter is a UI representation of a SynthDef argument or a specific view, representing these arguments.
 
-A parameter object can be a simple parameter or a row of parameters.
+A parameter object can be a simple parameter, a row of parameters or a tabbed view.
 
 #### A simple parameter is a Dictionary with keys:
 
@@ -203,4 +203,53 @@ Array of parameters (the same as in the group).
 isRow: 0,
 align: \right,
 parameters: []
+```
+
+#### The tabbed view is a dictionary
+
+That has only one key:
+
+`tabs:` `Array`
+
+The tab is a `dictionary` with `name` and `parameters` as they are used in the `groups` (i.e. they can be a simple parameter, a row or a tabbed view itself).
+
+```supercollider
+tabs: [
+  // first tab
+  (
+    name: "First",
+    parameters: [
+      (
+        key: \amp,
+        spec: \unipolar,
+        ui: (
+          type: \knob
+        )
+      ),
+
+      (
+        key: \pan,
+        spec: \bipolar,
+        ui: (
+          type: \knob
+        )
+      )
+    ]
+  ),
+
+  // second tab
+  (
+    name: "Second",
+    parameters: [
+      (
+        name: "Parameter",
+        key: \parameter,
+        spec: \unipolar,
+        ui: (
+          type: \knob
+        )
+      )
+    ]
+  )
+]
 ```
