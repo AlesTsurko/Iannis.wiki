@@ -1,6 +1,6 @@
 To construct SynthDefs UI Iannis uses its metadata. Here are the possible fields.
 
-* [Type](#typeSymbolrequired)
+* [Type](#type)
 * [Name](#name)
 * [ID](#id)
 * [Author](#author)
@@ -11,7 +11,11 @@ To construct SynthDefs UI Iannis uses its metadata. Here are the possible fields
 * [Pages](#pages)
 * [Groups](#groups)
 * [Parameters](#parameters)
+  * [Parameter](#parameter)
+  * [Row](#row)
+  * [Tabbed View](#tabbed)
 
+## Type
 ### `type:` `Symbol` (required)
 
 The SynthDef type. Can be `\synth` or `\effect`
@@ -19,7 +23,7 @@ The SynthDef type. Can be `\synth` or `\effect`
 ```supercollider
 type: \synth
 ```
-
+## Name
 ### `name:` `String` (required)
 
 The showing name of the SynthDef. Can be different from the name of the SynthDef itself.
@@ -28,6 +32,7 @@ The showing name of the SynthDef. Can be different from the name of the SynthDef
 name: "Your Synth Name"
 ```
 
+## ID
 ### `id:` `String` (required)
 
 Reversed domain plus the name of the SynthDef.
@@ -36,6 +41,7 @@ Reversed domain plus the name of the SynthDef.
 id: "by.alestsurko.synthdefname"
 ```
 
+## Author
 ### `author:` `String` (required)
 
 Your name.
@@ -44,6 +50,7 @@ Your name.
 author: "Ales Tsurko"
 ```
 
+## Site
 ### `site:` `String` (optional)
 
 Your website address.
@@ -52,6 +59,7 @@ Your website address.
 site: "http://alestsurko.by"
 ```
 
+## Description
 ### `description:` `String` (optional)
 
 Description of the SynthDef.
@@ -60,6 +68,7 @@ Description of the SynthDef.
 description: "Description of your awesome synth."
 ```
 
+## Presets
 ### `presets:` `Array` **(required)**
 
 An array of predefined settings. The first preset in the list should have a name of "Default" and at least the default preset is required.
@@ -94,6 +103,7 @@ presets: [
 ]
 ```
 
+## UI
 ### `ui:` `Dictionary` **(required)**
 
 The SynthDef's UI.
@@ -106,6 +116,7 @@ ui: (
 )
 ```
 
+## Pages
 ### `pages:` `Array` (required)
 
 Tabbed view, where each page is a tab. At least one page is required.
@@ -131,6 +142,7 @@ pages: [
 ]
 ```
 
+## Groups
 ### `groups:` `Array`
 
 A group is a dictionary. The possible fields are:
@@ -156,13 +168,16 @@ groups: [
 ]
 ```
 
+## Parameters
 ### `parameters:` `Array`
 
 A parameter is a UI representation of a SynthDef argument or a specific view, representing these arguments.
 
 A parameter object can be a simple parameter, a row of parameters or a tabbed view.
 
-#### A simple parameter is a Dictionary with keys:
+#### <a name="parameter"></a>Parameter
+
+A simple parameter is a Dictionary with keys:
 
 `key:` `Symbol` **(required)**
 
@@ -189,7 +204,9 @@ ui: (
 )
 ```
 
-#### A parameter row is a Dictionary with keys
+#### <a name="row"></a>Parameters Row
+
+A parameters row is a Dictionary with keys
 
 `isRow:` `Any not nil value` **(required)**
 
@@ -217,9 +234,9 @@ align: \right,
 parameters: []
 ```
 
-#### The tabbed view is a dictionary
+#### <a name="tabbed"></a>Tabbed View
 
-That has only one key:
+The tabbed view is a dictionary, that has only one key:
 
 `tabs:` `Array`
 
