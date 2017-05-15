@@ -11,7 +11,7 @@ LFO Frequency: freq 0.1 30 exp 0 1 Hz
 
 `<prow>` — a parameter row. At least one `<prow>` is required, but you can use as many as you need.
 
-After a `<prow>` you define your parameters, where:
+After a `<prow>`, you define your parameters, where:
 
 `<Parameter Name>`: `<parameter key>` `<ControlSpec>`
 
