@@ -15,13 +15,16 @@ After a `<prow>`, you define your parameters, where:
 
 #### `<Parameter Name>`: `<parameter key>` `<ControlSpec>`
 
-##### `<Parameter Name>` is optional. If you'd like to define a parameter without a name:
+##### `<Parameter Name>` 
+is optional. If you'd like to define a parameter without a name:
 
 `<parameter key>` `<ControlSpec>`
 
-##### `<parameter key>` is a key, that you can access in your code via a [NamedControl](http://doc.sccode.org/Classes/NamedControl.html).
+##### `<parameter key>` 
+is a key, that you can access in your code via a [NamedControl](http://doc.sccode.org/Classes/NamedControl.html).
 
-##### `<ControlSpec>` — here are parameters for a [ControlSpec](http://doc.sccode.org/Classes/ControlSpec.html). If you'll not define it, the default parameters will be used. You can omit some parameters in `ControlSpec`, but they should be placed in order:
+##### `<ControlSpec>` 
+parameters for a [ControlSpec](http://doc.sccode.org/Classes/ControlSpec.html). If you'll not define it, the default parameters will be used. You can omit some parameters in `ControlSpec`, but they should be placed in order:
 
 ```
 minval maxval warp step default units
