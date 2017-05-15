@@ -1,0 +1,52 @@
+To define a UI in map, a DSL is used.
+
+UI specific code should be placed inside of a multiline comment. The syntax is very simple:
+
+```supercollider
+/*
+<prow>
+LFO Frequency: freq 0.1 30 exp 0 1 Hz
+*/
+```
+
+`<prow>` — a parameter row. At least one `<prow>` is required, but you can use as many as you need.
+
+After a `<prow>` you define your parameters, where:
+
+`<Parameter Name>`: `<parameter key>` `<ControlSpec>`
+
+`<Parameter Name>` is optional. If you'd like to define a parameter without a name:
+
+`<parameter key>` `<ControlSpec>`
+
+`<parameter key>` is a key, that you can access in your code via a [NamedControl](http://doc.sccode.org/Classes/NamedControl.html).
+
+`<ControlSpec>` — here are parameters for a [ControlSpec](http://doc.sccode.org/Classes/ControlSpec.html). If you'll not define it, the default parameters will be used. You can omit some parameters in `ControlSpec`, but they should be placed in order:
+
+```
+minval maxval warp step default units
+```
+
+`minval`    The minimum value of the range.
+
+`maxval`    The maximum value of the range.
+
+`warp`      a symbol (e.g. `lin` or `exponential`: Default value is `lin`) or a float.
+
+`step`      The smallest possible increment.
+
+`default`   The default value.
+
+`units`     The units, e.g. `hz`.
+
+Example:
+
+```supercollider
+/*
+<prow>
+LFO Frequency: freq 0.01 30 exp 0 10 Hz
+amp
+*/
+
+SinOsc.kr(\freq.kr, 0, \amp.kr);
+```
