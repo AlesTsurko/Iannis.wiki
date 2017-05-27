@@ -1,4 +1,23 @@
-To define a UI in map, a DSL is used.
+## API
+
+Inside of the code block, as `NamedControls`, available the next parameters:
+
+`\selfvalue` — the value of the modulated parameter;
+
+`\selfnote` — the note of the current synth voice (in Hz!);
+
+`\selfvelocity` — the velocity of the current synth voice (a normalized value from `0` to `1`); 
+
+`\selfgate` — note On/Off state (`1` for "on" and `0` for "off").
+
+Example:
+```supercollider
+\selfvalue.kr + SinOsc.kr(\selfnote.kr, 0, \selfvelocity.kr);
+```
+
+## UI
+
+To define a UI in a map, the DSL is used.
 
 UI specific code should be placed inside of a multiline comment. The syntax is very simple:
 
