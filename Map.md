@@ -1,3 +1,6 @@
+* [API](#api)
+* [UI](#ui)
+
 ## API
 
 Inside of the code block, as `NamedControls`, available the next parameters:
@@ -10,7 +13,7 @@ Inside of the code block, as `NamedControls`, available the next parameters:
 
 `\selfgate` — note On/Off state (`1` for "on" and `0` for "off").
 
-Example:
+#### Example:
 ```supercollider
 \selfvalue.kr + SinOsc.kr(\selfnote.kr, 0, \selfvelocity.kr);
 ```
