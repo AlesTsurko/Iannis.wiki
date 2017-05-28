@@ -3,7 +3,7 @@
 
 ## API
 
-Inside of the code block, as `NamedControls`, available the next parameters:
+Inside of the code block, the next parameters available as instances of `NamedControls`:
 
 `\selfvalue` — the value of the modulated parameter;
 
