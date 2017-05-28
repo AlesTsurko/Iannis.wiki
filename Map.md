@@ -3,7 +3,7 @@
 
 ## API
 
-Inside of the code block, the next parameters available as instances of `NamedControls`:
+Inside of the code block, the next parameters available as instances of [NamedControls](http://doc.sccode.org/Classes/NamedControl.html):
 
 `\selfvalue` — the value of the modulated parameter;
 
