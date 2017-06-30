@@ -32,6 +32,7 @@ Bellow is a list of all the available UI elements with their options.
 A button. The `spec` is not needed.
 
 This element requires additional field `states:` `Array`. Where each item of the array is an object with a `name:` `String` and `value:` `Function`, that will be evaluated and assigned on initialization.
+
 It's also has an optional `width` field. The `width` is a `button`'s width in pixels.
 
 ```supercollider
