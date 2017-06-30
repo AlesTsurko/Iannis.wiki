@@ -13,6 +13,7 @@ To construct SynthDefs UI Iannis uses its metadata. Here are the possible fields
 * [Parameters](#parameters)
   * [Parameter](#parameter)
   * [Row](#row)
+  * [Column](#column)
   * [Tabbed View](#tabbed)
 
 ## Type
@@ -230,6 +231,36 @@ Array of parameters (the same as in the group).
 
 ```supercollider
 isRow: 0,
+align: \right,
+parameters: []
+```
+
+#### <a name="column"></a>Parameters Column
+
+A parameters column is a Dictionary with keys
+
+`isColumn:` `Any not nil value` **(required)**
+
+The required key to define a column.
+
+`align:` `Symbol` **(optional)**
+
+The alignment of elements in the column. Possible values are:
+
+`\left`
+
+`\center`
+
+`\right`
+
+If this field is not specified `\center` will be used.
+
+`parameters:` `Array` **(required)**
+
+Array of parameters (the same as in the group).
+
+```supercollider
+isColumn: 0,
 align: \right,
 parameters: []
 ```
